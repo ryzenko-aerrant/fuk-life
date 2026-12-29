@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuk Life hoodie</title>
+<meta name="claude:search" content="A deadpan emo website for the Fuk Life hoodie: faded black outside, maroon sherpa inside. Dry captions run beside moody photos of people wearing it in the rain, at a skatepark and on a couch. The Purchase button turns to Sold out on hover, a slider unzips a sleeve, a slider wipes between stacked band photos, an 8-bit skeleton mascot walks and talks in the corner, and the end fades to black with red-eyed hooded figures.">
+
+<style>
+@font-face{font-family:'New Rocker';src:url(fonts/new-rocker.woff2)}@font-face{font-family:'Press Start 2P';src:url(fonts/press-start-2p.woff2)}@font-face{font-family:Karla;font-weight:400;src:url(fonts/karla-400.woff2)}@font-face{font-family:Karla;font-weight:500;src:url(fonts/karla-500.woff2)}@font-face{font-family:Karla;font-weight:700;src:url(fonts/karla-700.woff2)}
+:root{--blk:#1a1918;--tan:#d8c6a2;--mar:#56121f;--dim:#b3a588}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;color-scheme:dark;background:var(--blk);color:var(--tan);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"New Rocker",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(36px,4.4vw,58px)}h2{font-size:clamp(34px,4.4vw,54px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:58ch}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.shot{margin:0;overflow:hidden;border-radius:6px;aspect-ratio:4/4.6}.shot img{width:100%;height:112%;object-fit:cover;margin-top:-6%}
+figcaption{font-size:16px}
+/* depth: [data-y] elements drift at their own speed inside the nearest [data-scene]; the script at the end moves them */
+[data-scene]{position:relative;overflow:clip}[data-scene]>.in,.near{position:relative;z-index:1}
+.ghost{position:absolute;pointer-events:none;max-width:none;z-index:0}
+.band{padding:clamp(48px,7vw,104px) max(5vw,20px)}
+.in{max-width:1180px;margin:0 auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.t{background:var(--tan);color:var(--blk)}.m{background:var(--mar)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:4px;background:var(--mar);color:#f0e4c9;font:700 17px/1.2 Karla,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8a2136}.left .btn,.end .btn{background:#8a2136}.left .btn:hover,.end .btn:hover{background:#a32a42}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px}.t :focus-visible{outline-color:var(--blk)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:#080707;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:100svh;overflow:hidden}
+.left{display:flex;flex-direction:column;padding:22px clamp(20px,4vw,60px) clamp(28px,4vw,52px) max(5vw,20px)}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.left .logo{width:min(clamp(170px,20vw,270px),25svh);margin:auto 0;padding:14px 0}
+.left p{font-size:18px;max-width:40ch}
+.right{position:relative;overflow:clip;margin:0;min-height:100%}
+.right .mood{position:absolute;left:0;top:0;width:100%;height:112%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.right figcaption{position:absolute;right:20px;bottom:18px;z-index:2;padding:7px 12px;background:rgba(8,7,7,.78);border-radius:4px}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}#purchase{min-width:170px}
+.left>*{position:relative;z-index:2}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.left .logo{width:150px;margin:0}.right{min-height:0;aspect-ratio:4/4.7}.right .mood{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}}
+</style>
+<header class="hero" id="top" data-scene="top">
+  <div class="left">
+    <nav aria-label="Main"><a href="#inside">Inside</a><a href="#sleeve">Sleeves</a><a href="#band">Band</a><a href="#sizes">Sizes</a><a href="#dark">The end</a></nav>
+    <img class="logo" data-y="70" src="images/logo-lit.webp" width="453" height="702" alt="Fuk Life, lettered in the shape of a skull">
+    <h1>A hoodie for people who are fine</h1>
+    <p>We were told to make this site upbeat. Here is a hoodie. It zips. Congratulations to everyone involved.</p>
+    <div class="get"><button class="btn" id="purchase" type="button">Purchase</button><span>Limited run of zero.</span></div>
+  </div>
+  <figure class="right"><img class="mood" data-y="-90" src="images/street.webp" width="992" height="1216" alt="A short platinum-haired woman and a very tall dark-haired man walk down a wet cobbled street at night in matching hoodies"><figcaption>Matching hoodies. They haven’t discussed it.</figcaption></figure>
+  <canvas id="rain" aria-hidden="true"></canvas>
+</header>
+
+<style>
+#inside{background:#26060d;color:#f0e4c9}
+#inside .fur{position:absolute;inset:-190px 0;background:linear-gradient(90deg,rgba(38,6,13,.86),rgba(38,6,13,.35)),url(images/sherpa.jpg) 0 0/390px}
+#inside h2 span{display:block;width:max-content;max-width:100%}
+#inside h2{font-size:clamp(42px,5.6vw,76px);line-height:1;max-width:11ch}
+#inside p{font-size:19px;margin:0}#inside figure,.life figure{margin:0}#inside figcaption{margin-top:12px}
+</style>
+<section class="band" id="inside" data-say="It’s soft in here. Don’t tell anyone." data-scene>
+  <div class="fur" data-y="-180"></div>
+  <div class="in two">
+    <div><h2><span data-x="50">Dark outside. </span><span data-x="90">Warm inside. </span><span data-x="140">Tell no one.</span></h2>
+      <p>Faded black, like it already had a long year. Maroon sherpa inside, like it has a secret. The strings have metal tips, so chewing on them is now a commitment.</p></div>
+    <figure><div class="shot"><img data-y="34" src="images/stone.webp" width="992" height="1216" loading="lazy" alt="The hoodie draped over a mossy stone, showing its maroon lining, metal zipper, red-flecked drawcords and skull patch"></div><figcaption>We asked it to pose somewhere cheerful. This was the compromise.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+#sleeve{padding-top:0;padding-bottom:0}
+#sleeve .two{align-items:stretch;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.arm{width:min(100%,430px);aspect-ratio:440/684;margin:0 auto;background:url(images/zip.webp) 0 0/600% 400% no-repeat;align-self:start;margin-top:-80px}
+.say{padding:clamp(40px,7vw,104px) 0;align-self:center}
+.say output{display:block;min-height:2.3em;font:400 clamp(26px,3vw,36px)/1.15 "New Rocker",Georgia,serif;color:var(--mar);margin:26px 0 10px}
+.say label{font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 22px;background:repeating-linear-gradient(90deg,#4a463f 0 5px,transparent 5px 9px) 0 50%/100% 14px no-repeat;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:44px;border:0;border-radius:4px 4px 12px 12px;background:var(--mar)}
+input[type=range]::-moz-range-thumb{width:30px;height:44px;border:0;border-radius:4px 4px 12px 12px;background:var(--mar)}
+@media(max-width:760px){#sleeve .two{grid-template-columns:minmax(0,1fr);gap:0}.arm{width:min(74%,300px)}.say{padding-top:20px}}
+</style>
+<section class="band t" id="sleeve" data-say="Finally, some ventilation." data-scene>
+  <div class="in two">
+    <div class="arm" id="arm" data-y="80" role="img" aria-label="Forearm of the hoodie with a zipper running up from the cuff and a thumb hole beside it"></div>
+    <div class="say">
+      <h2>Sleeves with a grand opening</h2>
+      <p>Unzip the cuffs, push up your sleeves and look like you’re about to help. There are thumb holes too, in case your hands are also shy.</p>
+      <output id="mood" for="zip">Rolled up. Someone mentioned dishes.</output>
+      <label for="zip">Drag to unzip</label>
+      <input type="range" id="zip" min="0" max="100" value="38">
+    </div>
+  </div>
+</section>
+
+<style>
+.life{background:#080707}.life h2{margin-bottom:.4em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo figure{position:relative;margin:0;aspect-ratio:1/1.05;overflow:hidden}
+.duo img{width:100%;height:116%;margin-top:-4%;object-fit:cover;object-position:50% 0}
+.duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 20px;text-align:center;font:400 clamp(30px,6vw,76px)/1 "New Rocker",Georgia,serif;color:#f5ead2;background:linear-gradient(transparent,rgba(12,8,9,.9))}
+@media(max-width:760px){.life .flip{order:-1}}
+</style>
+<section class="band life" id="skate" data-say="I’d clap, but I’m very loud. All bone." data-scene>
+  <div class="in two">
+    <figure class="shot"><img data-y="38" src="images/skate.webp" width="992" height="1216" loading="lazy" alt="A blond skater in the hoodie, mid-kickflip over a wet skatepark"></figure>
+    <div><h2>He does tricks. Please don’t clap.</h2>
+      <p>The cuffs and hem stay put in midair. So does his expression.</p>
+      <p>He came to the skatepark because it was raining and he knew you wouldn’t be there.</p></div>
+  </div>
+</section>
+<style>
+#band{background:#080707}
+#band p{font-size:19px}
+#band .who{display:block;min-height:2.4em;margin:26px 0 8px;color:#e4566c;font:400 clamp(24px,2.8vw,34px)/1.2 "New Rocker",Georgia,serif}
+#band label{font-weight:700}
+#band input{background-image:repeating-linear-gradient(90deg,#8d7f63 0 5px,transparent 5px 9px)}
+#band input::-webkit-slider-thumb{background:#a32a42}#band input::-moz-range-thumb{background:#a32a42}
+.pile{position:relative;aspect-ratio:992/1216;border-radius:6px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pile img+img{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--w,0)*116% - 16%),transparent calc(var(--w,0)*116%));mask-image:linear-gradient(90deg,#000 calc(var(--w,0)*116% - 16%),transparent calc(var(--w,0)*116%))}
+#band .pile{order:-1}
+</style>
+<section class="band" id="band" data-say="I auditioned. They said I was too upbeat.">
+  <div class="in two">
+    <div><h2>Mysterious band members seem to love the hoodie</h2>
+      <p>Or whatever not hate is. They won’t say which band. The lineup keeps changing, and nobody will discuss it.</p>
+      <output class="who" id="who" for="lineup">We asked for a group hug. This was it.</output>
+      <label for="lineup">Drag to change the lineup</label>
+      <input type="range" id="lineup" min="0" max="3" step="0.01" value="0.45"></div>
+    <div class="pile" id="pile" role="img" aria-label="Hooded musicians huddled together in heavy rain">
+      <img src="images/band1.webp" width="992" height="1216" alt="" draggable="false">
+      <img src="images/band2.webp" width="992" height="1216" alt="" draggable="false">
+      <img src="images/band3.webp" width="992" height="1216" alt="" draggable="false">
+      <img src="images/band4.webp" width="992" height="1216" alt="" draggable="false">
+    </div>
+  </div>
+</section>
+<section id="hood" data-say="I’m making both of these faces right now.">
+  <div class="duo" data-scene>
+    <figure><img data-y="22" src="images/thrilled.webp" width="982" height="1216" loading="lazy" alt="A blonde model in the hoodie with the hood up, hands in pockets, expression flat"><figcaption>Thrilled</figcaption></figure>
+    <figure><img data-y="-22" src="images/furious.webp" width="992" height="1216" loading="lazy" alt="A blond model in the hoodie with the hood up, arms down, expression equally flat"><figcaption>Furious</figcaption></figure>
+  </div>
+  <div class="band"><div class="in">
+    <h2>A bigger hood, for smaller conversations</h2>
+    <p>Big enough to vanish at a family dinner. Not so big that they ask if you joined something.</p>
+  </div></div>
+</section>
+<style>
+.stroll{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.12fr);gap:clamp(18px,3vw,44px);align-items:center}
+.stroll video,.stroll img{display:block;width:100%;height:auto;aspect-ratio:.82;object-fit:cover;border-radius:6px;background:#111}
+.stroll .clip{position:relative}
+.stroll button{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:rgba(8,7,7,.8);color:#f0e4c9;font:700 16px Karla,sans-serif;cursor:pointer}
+@media(max-width:860px){.stroll{grid-template-columns:repeat(2,minmax(0,1fr))}.stroll>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.stroll{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band t" id="stroll" data-say="I walk too. Nobody films it.">
+  <div class="in stroll">
+    <div><h2>They walked. That’s the whole plot.</h2>
+      <p>Nobody said where they were going. Nobody asked. Best date either of them has had.</p></div>
+    <div class="clip"><video id="clip" src="images/walk.mp4" poster="images/walk.jpg" width="512" height="626" muted loop playsinline preload="metadata" aria-label="Clip of the couple in matching hoodies walking down a lamplit cobbled street"></video><button type="button" id="play">Play</button></div>
+    <img src="images/walk-photo.webp" width="1024" height="1152" loading="lazy" alt="The same couple walking down a cobbled street past lit shop windows">
+  </div>
+</section>
+<section class="band life" id="couch" data-say="This is my favorite part. Nothing happens." data-scene>
+  <div class="in two">
+    <div><h2>For nights in. And other nights in.</h2>
+      <p>She had plans. She cancelled them. It was the best part of the plans.</p>
+      <p>The TV asked if she was still watching. She found that very personal.</p></div>
+    <figure class="shot flip"><img data-y="38" src="images/couch.webp" width="992" height="1216" loading="lazy" alt="A woman with blonde hair and dark eyeliner sunk into a couch in the hoodie, lit by a TV"></figure>
+  </div>
+</section>
+
+<style>
+#patch{background:var(--mar);color:#f0e4c9}
+#patch .ghost{width:min(120vw,900px);right:-12%;top:-30%;opacity:.42}
+#patch .in img{width:min(100%,430px);margin:0 auto;transform:rotate(-5deg)}
+</style>
+<section class="band" id="patch" data-say="Mine is two pixels. I’m not jealous." data-scene>
+  <img class="ghost" data-y="-200" src="images/ghost.webp" alt="">
+  <div class="in two">
+    <img data-y="90" data-r="7" src="images/patch.webp" width="799" height="816" loading="lazy" alt="Close-up of the square black patch with the Fuk Life skull in dark maroon red thread">
+    <div><h2>One square inch of attitude</h2>
+      <p>It’s a very small skull. We could have gone bigger, but shouting takes energy.</p>
+      <p>People will have to step closer to read it. Then they’ll know, and they can step back.</p></div>
+  </div>
+</section>
+
+<style>
+.sz{border:0;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sz legend{font-weight:700;margin-bottom:12px;padding:0}
+.sz label{position:relative;display:block;padding:clamp(18px,2.6vw,32px);border:2px solid var(--blk);border-radius:6px;cursor:pointer}
+.sz label:has(:checked){background:var(--blk);color:var(--tan)}
+.sz label:has(:focus-visible){outline:3px solid var(--mar);outline-offset:3px}
+.sz input{position:absolute;opacity:0}
+.sz strong{display:block;font:400 clamp(28px,5vw,60px)/1 "New Rocker",Georgia,serif;margin-bottom:.35em}
+.sz dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:18px 0 0}.sz dd{margin:0;font-weight:700;text-align:right}
+.buy{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.buy output{flex:1 1 320px;font-size:18px;font-weight:500}
+@media(max-width:560px){.sz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band t" id="sizes" data-say="I’m a Large. It’s mostly hood.">
+  <div class="in">
+    <h2>Two sizes, both roomy enough to sulk in</h2>
+    <form id="order">
+      <fieldset class="sz"><legend>Pick one. It won’t change anything.</legend>
+        <label><input type="radio" name="size" id="size-l" value="Large" checked><strong>Large</strong>Roomy.<dl><dt>Fits chest</dt><dd>42–44 in</dd></dl></label>
+        <label><input type="radio" name="size" id="size-xl" value="Extra Large"><strong>Extra Large</strong>Roomier. Bring a friend. Or don’t.<dl><dt>Fits chest</dt><dd>46–48 in</dd></dl></label>
+      </fieldset>
+      <div class="buy"><button class="btn">Ugh. I want it</button><output id="said">Don’t get your hopes up.</output></div>
+    </form>
+  </div>
+</section>
+
+<style>
+#questions .two{align-items:start}
+details{border-top:1px solid #57503f}details:last-child{border-bottom:1px solid #57503f}
+summary{cursor:pointer;padding:15px 0;min-height:44px;font-weight:700;font-size:18px}
+details p{margin:0 0 18px;color:#e4d8bd}
+</style>
+<section class="band" id="questions" data-say="Nobody ever asks me anything." data-scene>
+  <div class="in two">
+    <div><h2>What people are saying</h2>
+      <p>Nothing. We have zero reviews and we’re choosing to take it personally. We left someone outside to wait for the first one.</p>
+      <figure class="shot" style="margin-top:26px"><img data-y="30" src="images/bleachers.webp" width="992" height="1216" loading="lazy" alt="Someone in the hoodie sitting alone on wet bleachers in the rain while a basketball game goes on behind them"></figure></div>
+    <div><h2>Questions, sadly</h2>
+      <details open><summary>Is this a phase?</summary><p>No. It’s a hoodie. You’re thinking of the moon.</p></details>
+      <details><summary>When can I buy one?</summary><p>You can’t. It sold out before we made any. We’re told that’s called hype.</p></details>
+      <details><summary>Is it really black?</summary><p>Faded black. It was blacker before it met everyone.</p></details>
+      <details><summary>Can I wear it in summer?</summary><p>It’s lined with sherpa from hood to cuff. You can. You’ll suffer. We suspect that’s why you asked.</p></details>
+      <details><summary>Does it come in other colors?</summary><p>The inside is maroon. Please don’t push us.</p></details>
+      <details><summary>Will it make me happy?</summary><p>It’ll make you warm. Legally, that’s as far as we go.</p></details></div>
+  </div>
+</section>
+
+<style>
+#questions{background:linear-gradient(var(--blk) 55%,#000)}
+.finale{position:relative;height:420vh;background:#000}
+.pit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.pit>svg{position:absolute;inset:0;width:100%;height:100%}
+.pit image{opacity:calc(var(--fq,0)*1.15);transform:scale(calc(1.12 - var(--fq,0)*.12));transform-origin:50% 45%}
+.gaze{opacity:var(--eq,0);transform:scale(calc(1.12 - var(--fq,0)*.12));transform-origin:50% 45%}
+.shut{transform:scaleY(var(--open,1));transform-box:fill-box;transform-origin:50% 50%}
+.lid{animation:blink 6.5s calc(var(--d) + 1s) infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.04)}}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2svh,22px);padding:24px 20px;text-align:center;opacity:var(--dq,0);transform:translateY(calc((1 - var(--dq,0))*24px));visibility:hidden}
+.end.on{visibility:visible}
+.end img{width:min(38vw,24svh)}.end h2,.end p{margin:0}.end nav{justify-content:center;align-items:center}.end nav b{flex-basis:100%}.end nav a{text-decoration:underline;text-underline-offset:5px}#brew{margin-top:-10px;font-size:15px;color:var(--dim)}
+.end small{font-size:14px;color:var(--dim);max-width:60ch}
+</style>
+<footer class="finale" id="dark" data-say="Do my eyes look weird to you?">
+  <div class="pit">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three hooded figures standing in the rain, faces lost in shadow except for glowing red eyes">
+      <defs><symbol id="eye" viewBox="-60 -60 120 120" overflow="visible"><path d="M18 -14q2.7 3.4 5.5 6.8M-9 43q-2.4 -0.5 -4.9 -1.0M16 2q-0.3 2.9 -0.7 5.8M26 -20q1.8 2.4 3.7 4.8M7 -13q3.1 1.5 6.2 3.1M-27 33q-2.1 -1.7 -4.2 -3.4M-2 -23q3.6 -0.3 7.2 -0.6M38 14q-0.7 1.9 -1.4 3.8M34 -23q2.0 3.0 3.9 5.9M17 19q-2.8 2.5 -5.6 4.9M7 32q-2.9 0.6 -5.7 1.2M-30 18q-1.1 -1.9 -2.3 -3.8M-17 -4q0.4 -2.1 0.9 -4.3M-23 23q-1.7 -1.7 -3.5 -3.4M25 -0q0.1 3.8 0.1 7.5M19 12q-1.6 2.6 -3.2 5.3M35 -23q2.1 3.2 4.3 6.4M12 29q-2.9 1.2 -5.8 2.5M14 -6q1.6 3.7 3.2 7.3M15 -6q1.4 3.7 2.8 7.5M31 -28q2.0 2.3 4.1 4.5M-17 -5q1.2 -4.1 2.4 -8.3M-10 -22q3.0 -1.4 5.9 -2.7M-5 15q-2.1 -0.7 -4.2 -1.3M-4 -25q3.7 -0.6 7.4 -1.3M31 9q-0.8 2.8 -1.5 5.5M28 -17q1.1 1.9 2.2 3.7M19 24q-2.2 1.8 -4.4 3.6M20 15q-1.8 2.4 -3.6 4.7M2 -16q2.1 0.2 4.3 0.4M6 -25q2.3 0.6 4.6 1.2M-43 1q-0.1 -2.2 -0.1 -4.4M23 3q-0.3 2.3 -0.5 4.6M-31 11q-1.2 -3.3 -2.4 -6.7M-14 -4q1.0 -3.8 1.9 -7.7M25 23q-2.7 3.1 -5.5 6.1M33 12q-0.8 2.1 -1.6 4.1M-25 -20q1.4 -1.8 2.8 -3.5M-16 2q-0.4 -3.8 -0.9 -7.6M-12 -20q1.8 -1.1 3.6 -2.2M-13 -23q2.1 -1.2 4.1 -2.4M-17 3q-0.5 -3.6 -1.0 -7.2M12 13q-2.2 2.0 -4.4 4.0M25 -36q3.0 2.1 6.0 4.2M17 18q-1.8 1.7 -3.5 3.4M26 -12q1.6 3.4 3.2 6.8M-23 -8q1.1 -3.2 2.3 -6.4M-15 -31q2.1 -1.0 4.3 -2.0M7 -24q4.1 1.3 8.2 2.5M-25 23q-1.4 -1.5 -2.8 -3.1M28 -35q2.6 2.2 5.3 4.3M5 16q-1.9 0.6 -3.9 1.2M12 -11q2.2 2.5 4.5 5.1M16 -0q0.1 3.7 0.2 7.4M9 -25q2.8 1.0 5.7 2.0M24 -6q0.6 2.4 1.1 4.8M-25 18q-2.4 -3.2 -4.8 -6.5M2 -25q3.5 0.2 7.1 0.5M9 12q-3.2 2.4 -6.4 4.7M24 10q-1.2 3.0 -2.5 6.1M-14 4q-0.7 -2.4 -1.4 -4.7M4 -34q4.1 0.5 8.2 0.9M-23 -10q1.7 -4.0 3.4 -7.9M-24 -20q2.8 -3.3 5.7 -6.6M-6 22q-2.2 -0.6 -4.5 -1.2M15 2q-0.2 2.0 -0.4 4.1M9 -14q3.2 2.0 6.4 3.9M1 -45q3.5 0.1 7.0 0.2M-14 7q-1.1 -2.1 -2.1 -4.3M-26 -4q0.3 -2.1 0.6 -4.1M-25 7q-1.0 -3.6 -2.1 -7.3M10 -41q2.1 0.5 4.2 1.1M-36 20q-1.7 -2.9 -3.4 -5.9M8 -42q2.4 0.5 4.9 0.9M9 -14q2.0 1.3 4.0 2.6M11 -12q1.7 1.5 3.3 3.0M-5 25q-2.4 -0.4 -4.7 -0.9M17 -3q0.4 2.4 0.8 4.8M28 -12q0.9 1.9 1.7 3.9M-5 -23q2.9 -0.7 5.8 -1.4M-24 -25q1.6 -1.5 3.2 -3.0M-24 0q-0.1 -4.0 -0.2 -8.0M-2 -16q4.1 -0.5 8.1 -0.9M4 -43q3.6 0.3 7.3 0.6M-14 -29q3.7 -1.9 7.5 -3.7M-39 -21q1.0 -1.8 1.9 -3.6M-5 43q-4.0 -0.5 -8.1 -1.0M-3 19q-4.3 -0.7 -8.6 -1.4M-21 -11q1.7 -3.2 3.4 -6.5M-34 10q-1.2 -4.0 -2.5 -8.0M27 29q-2.8 2.5 -5.5 5.1M33 -10q0.8 2.8 1.6 5.5M-3 17q-4.0 -0.7 -8.1 -1.3M-27 7q-0.7 -2.5 -1.3 -4.9M12 -10q1.6 2.0 3.2 3.9M29 31q-2.8 2.6 -5.6 5.3M9 -16q2.7 1.5 5.4 3.1M-0 14q-4.3 -0.0 -8.7 -0.0M-18 3q-0.5 -2.8 -1.0 -5.6M-15 32q-2.3 -1.1 -4.7 -2.2M10 33q-3.1 1.0 -6.3 1.9M2 -16q3.2 0.3 6.3 0.6M-18 33q-2.7 -1.5 -5.4 -3.0M39 21q-1.0 1.9 -2.0 3.7M-23 -6q1.2 -4.2 2.3 -8.4M-2 22q-3.4 -0.4 -6.8 -0.7M29 -34q3.0 2.6 6.0 5.2M-29 14q-1.8 -3.8 -3.7 -7.6M-18 -0q0.1 -4.2 0.1 -8.4M-2 -26q4.1 -0.2 8.2 -0.5M5 16q-3.6 1.1 -7.3 2.1M-12 30q-2.2 -0.8 -4.3 -1.7M11 24q-1.8 0.8 -3.7 1.7M10 13q-2.1 1.7 -4.2 3.4M-7 -14q3.9 -1.9 7.7 -3.8M-3 -18q4.1 -0.6 8.1 -1.2M11 -33q3.5 1.2 6.9 2.4M-14 -11q2.1 -2.8 4.2 -5.7M15 -29q3.7 1.9 7.4 3.9M41 -11q0.6 2.2 1.2 4.4M12 -23q2.2 1.1 4.3 2.3M14 -42q4.0 1.3 7.9 2.6M-25 1q-0.1 -2.8 -0.2 -5.7M20 -6q1.1 3.4 2.2 6.8M-22 17q-1.9 -2.6 -3.9 -5.2M28 30q-2.2 2.1 -4.4 4.1M28 11q-1.4 3.5 -2.7 7.0M34 -1q0.1 2.9 0.2 5.8M23 5q-0.6 2.9 -1.2 5.9M-19 19q-1.5 -1.5 -2.9 -2.9M-28 -20q2.5 -3.6 5.0 -7.2M0 18q-3.7 0.0 -7.4 0.0M19 -7q0.9 2.4 1.8 4.7M11 -21q2.8 1.4 5.5 2.8M-21 -15q2.5 -3.5 4.9 -7.1M13 -8q1.3 2.0 2.6 4.0M13 9q-1.4 2.2 -2.8 4.3M3 27q-2.1 0.2 -4.2 0.5M-19 -11q1.6 -2.7 3.2 -5.4M6 -32q2.3 0.4 4.5 0.8M-8 26q-2.9 -0.9 -5.8 -1.8M-16 -2q0.6 -3.8 1.1 -7.5M-6 35q-4.2 -0.7 -8.4 -1.4M-25 -22q2.7 -3.2 5.4 -6.3M-18 17q-2.7 -2.9 -5.3 -5.8M0 -35q2.2 0.0 4.5 0.0M-6 -13q2.0 -0.9 4.0 -1.9M6 -15q3.2 1.3 6.4 2.6M-17 -1q0.2 -3.7 0.4 -7.4M-20 27q-1.9 -1.4 -3.8 -2.8M-33 3q-0.3 -4.0 -0.7 -8.0M11 -10q2.6 2.9 5.1 5.7M43 -9q0.9 4.2 1.7 8.5M-9 20q-3.3 -1.5 -6.5 -2.9M23 -36q2.0 1.3 4.1 2.7M-7 -44q2.2 -0.3 4.3 -0.6M-26 -3q0.5 -3.6 0.9 -7.2M-20 16q-1.3 -1.6 -2.6 -3.2M14 10q-1.7 2.3 -3.3 4.6M-7 15q-2.9 -1.4 -5.7 -2.9M-1 41q-4.3 -0.1 -8.5 -0.1M18 19q-3.1 2.8 -6.1 5.7M-22 -21q1.7 -1.8 3.4 -3.6M8 -16q3.7 1.8 7.3 3.7M15 -20q3.3 2.5 6.5 5.0M-30 -15q1.4 -2.6 2.7 -5.3M27 16q-1.4 2.3 -2.7 4.5M-5 -24q3.6 -0.7 7.1 -1.4M4 -33q3.5 0.4 7.0 0.8M8 -35q2.7 0.6 5.5 1.3M16 -21q2.5 1.9 5.0 3.9M-22 -22q1.6 -1.6 3.2 -3.2M6 14q-3.9 1.6 -7.8 3.3M37 23q-1.6 2.5 -3.1 5.0M-12 -32q2.9 -1.1 5.7 -2.1M4 -42q4.3 0.4 8.6 0.7M-26 24q-2.3 -2.5 -4.7 -5.1M-15 9q-1.7 -2.7 -3.5 -5.4M17 -0q0.0 3.7 0.0 7.4M-9 -21q3.3 -1.4 6.5 -2.8M-24 8q-1.1 -3.5 -2.2 -7.0M-26 33q-2.6 -2.0 -5.1 -4.0M30 -18q1.5 2.4 3.0 4.8M-36 12q-0.7 -2.1 -1.4 -4.3M-21 12q-1.1 -1.9 -2.2 -3.9M-7 -31q4.2 -0.9 8.4 -1.9M30 25q-2.1 2.5 -4.2 4.9M41 -14q1.0 3.1 2.0 6.1M-38 18q-1.4 -3.0 -2.8 -5.9M-8 11q-2.8 -2.0 -5.6 -4.1M-12 7q-2.2 -3.5 -4.3 -7.0M-31 -26q1.4 -1.6 2.7 -3.2M5 -25q4.2 0.8 8.4 1.6M-9 -43q3.7 -0.8 7.5 -1.6M-7 31q-4.0 -0.8 -7.9 -1.7M-14 -9q2.0 -3.2 4.1 -6.3M-33 2q-0.2 -2.6 -0.3 -5.2M-33 -0q0.0 -3.6 0.1 -7.3M-15 13q-2.1 -2.3 -4.2 -4.6M38 23q-2.2 3.6 -4.4 7.3M-3 44q-2.7 -0.2 -5.4 -0.3M-4 15q-2.2 -0.6 -4.4 -1.2M-15 38q-1.9 -0.7 -3.7 -1.5M29 31q-2.1 2.0 -4.2 4.0M-23 2q-0.2 -2.4 -0.4 -4.7M18 -38q2.4 1.1 4.8 2.3M20 34q-1.8 1.1 -3.7 2.1M-10 15q-2.9 -1.9 -5.8 -3.7M13 -20q3.0 1.9 6.0 3.9M-34 5q-0.3 -2.4 -0.7 -4.7" fill="none" stroke="#c02a40" stroke-width="1.7" stroke-linecap="round" opacity=".75"/><circle r="14" fill="#f0405a"/><path d="M-3.6 6.9h.1M5.8 10.5h.1M0.7 8.3h.1M1.7 -11.4h.1M-3.5 9.9h.1M-10.1 -5.7h.1M-4.4 9.0h.1M11.4 2.4h.1M9.3 -7.0h.1M-7.4 -6.9h.1M4.1 6.1h.1M8.1 -8.0h.1M-4.8 8.1h.1M-9.0 -7.3h.1M-10.9 1.7h.1M-7.6 3.3h.1M-9.1 6.1h.1M-5.0 8.5h.1M-8.0 -3.6h.1M-6.7 8.6h.1M6.1 -7.5h.1M-7.7 -2.0h.1M-3.0 -7.0h.1M-1.6 -9.5h.1M10.2 4.9h.1M-6.5 9.6h.1" stroke="#5a0d18" stroke-width="2" stroke-linecap="round"/></symbol></defs>
+      <image href="images/dark.webp" width="1600" height="900"/>
+      <g class="gaze"><g transform="translate(294 499) scale(0.59)"><g class="shut"><g class="lid" style="--d:0.0s"><use href="#eye" x="-60" y="-60" width="120" height="120"/><circle class="pup" r="3.6" fill="#12060a"/></g></g></g><g transform="translate(342 499) scale(0.59)"><g class="shut"><g class="lid" style="--d:0.0s"><use href="#eye" x="-60" y="-60" width="120" height="120"/><circle class="pup" r="3.6" fill="#12060a"/></g></g></g><g transform="translate(1264 470) scale(0.65)"><g class="shut"><g class="lid" style="--d:1.7s"><use href="#eye" x="-60" y="-60" width="120" height="120"/><circle class="pup" r="3.6" fill="#12060a"/></g></g></g><g transform="translate(1316 470) scale(0.65)"><g class="shut"><g class="lid" style="--d:1.7s"><use href="#eye" x="-60" y="-60" width="120" height="120"/><circle class="pup" r="3.6" fill="#12060a"/></g></g></g><g transform="translate(762 393) scale(0.95)"><g class="shut"><g class="lid" style="--d:3.4s"><use href="#eye" x="-60" y="-60" width="120" height="120"/><circle class="pup" r="3.6" fill="#12060a"/></g></g></g><g transform="translate(838 393) scale(0.95)"><g class="shut"><g class="lid" style="--d:3.4s"><use href="#eye" x="-60" y="-60" width="120" height="120"/><circle class="pup" r="3.6" fill="#12060a"/></g></g></g></g>
+    </svg>
+    <div class="end">
+      <img src="images/logo-lit.webp" width="453" height="702" alt="Fuk Life">
+      <h2>They’re fine too</h2>
+      <p>Thanks for scrolling. Nobody made you.</p>
+      <a class="btn" id="coffee" target="_blank" rel="noopener">Buy me a coffee</a>
+      <span id="brew" role="status">Black. Obviously.</span>
+      <nav aria-label="Other projects"><b>Other projects</b><a href="https://claude.ai/artifact/HxXTb87ZVauHFVkj8u2GSb" target="_blank" rel="noopener">From Wizard to Lich</a><a href="https://claude.ai/artifact/McmRMLXkMYMPWd1bcnDhUK" target="_blank" rel="noopener">Ant farm</a><a href="https://claude.ai/artifact/MaTwVzzbVpovLS1pQdr7Zn" target="_blank" rel="noopener">Recursive maze</a></nav>
+      <small><a href="#top">Back to the top, where it’s raining.</a><br>Photos are AI-made previews. The hoodie hasn’t been sewn yet.</small>
+    </div>
+  </div>
+</footer>
+
+<style>
+#pal{position:fixed;left:6px;bottom:4px;z-index:20;width:140px;pointer-events:none}
+#pal canvas{display:block;width:100%;aspect-ratio:75/104;image-rendering:pixelated}
+#pal p{position:absolute;left:100px;bottom:104px;width:max-content;max-width:min(270px,62vw);margin:0;padding:11px 13px;background:#f0e4c9;color:#1a1918;font:400 13px/1.6 "Press Start 2P",monospace;box-shadow:0 -4px #1a1918,0 4px #1a1918,-4px 0 #1a1918,4px 0 #1a1918;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+#pal p::before{content:"";position:absolute;left:12px;bottom:-12px;width:8px;height:8px;background:#f0e4c9;box-shadow:-4px 0 #1a1918,4px 0 #1a1918,0 4px #1a1918}
+#pal p.on{opacity:1;transform:none}
+#pal.down p{bottom:62px}
+.left{padding-bottom:104px!important}
+@media(max-width:760px){#pal{width:82px}#pal p{left:60px;bottom:64px;font-size:11px;padding:9px 10px}#pal.down p{bottom:16px;left:72px}.left{padding-bottom:28px!important}}
+</style>
+<div id="pal" class="down" aria-hidden="true"><p></p><canvas width="75" height="104"></canvas></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),zip=$('zip'),arm=$('arm'),form=$('order');
+const moods=[[8,'Formal. For court dates and picture day.'],[30,'Business casual, minus the business.'],[55,'Rolled up. Someone mentioned dishes.'],[80,'Dangerously close to participating.'],[101,'Fully ventilated. Still brooding.']];
+const draw=()=>{const f=Math.round(zip.value/100*23),m=moods.find(m=>zip.value<m[0])[1];
+  arm.style.backgroundPosition=`${(f%6)*20}% ${Math.floor(f/6)*100/3}%`;
+  if($('mood').textContent!==m)$('mood').textContent=m};
+zip.addEventListener('input',draw);
+form.addEventListener('submit',e=>{e.preventDefault();$('said').textContent=`Sold out in ${form.elements.size.value}. It sold out in the other one too, if that helps.`});
+const start=d=>{if(d&&d.zip!=null)zip.value=d.zip;if(d&&d.lineup!=null)lu.value=d.lineup;shuffle();if(d&&d.size)form.elements.size.value=d.size;draw()};
+// "Sold out" on hover or keyboard focus; a tap or click makes it permanent
+const buy=$('purchase');let gone=false;const say=o=>{buy.textContent=o||gone?'Sold out':'Purchase'};
+for(const e of['pointerenter','focus'])buy.addEventListener(e,()=>say(true));
+for(const e of['pointerleave','blur'])buy.addEventListener(e,()=>say(false));
+buy.addEventListener('click',()=>{gone=true;say(true)});
+const COFFEE_URL='';/* paste your Buy Me a Coffee link here */
+if(COFFEE_URL)$('coffee').href=COFFEE_URL;else{$('coffee').href='#dark';$('coffee').removeAttribute('target');$('coffee').addEventListener('click',e=>{e.preventDefault();$('brew').textContent='No coffee link yet. Typical.'})}
+// Band photos lie on top of each other; the slider wipes each one across the last. Dragging the photo works too.
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lu=$('lineup'),pile=$('pile'),caps=['We asked for a group hug. This was it.', 'The sixth one went to find parking.', 'Sunglasses, in a storm. Vision is for pop acts.', 'We asked for a quote. One of them exhaled.'];
+const shuffle=()=>{const v=+lu.value;[...pile.children].forEach((im,i)=>{if(i)im.style.setProperty('--w',Math.min(1,Math.max(0,v-i+1)).toFixed(3))});
+  const c=caps[Math.round(v)];if($('who').textContent!==c)$('who').textContent=c;lu.setAttribute('aria-valuetext',`Lineup ${Math.round(v)+1} of 4`)};
+lu.addEventListener('input',shuffle);let grab=null;
+pile.addEventListener('pointerdown',e=>{grab={x:e.clientX,v:+lu.value};pile.setPointerCapture(e.pointerId)});
+pile.addEventListener('pointermove',e=>{if(grab){lu.value=grab.v+(e.clientX-grab.x)/pile.clientWidth*1.4;shuffle()}});
+for(const e of['pointerup','pointercancel'])pile.addEventListener(e,()=>{grab=null});
+// Walking clip: plays while on screen; the button stops it for good
+const clip=$('clip'),pb=$('play');let halt=calm();clip.muted=true;
+for(const e of['play','pause'])clip.addEventListener(e,()=>{pb.textContent=clip.paused?'Play':'Pause'});
+pb.addEventListener('click',()=>{halt=!clip.paused;if(halt)clip.pause();else clip.play().catch(()=>{})});
+const cio=new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!halt)clip.play().catch(()=>{})}else clip.pause()},{threshold:.25});cio.observe(clip);
+// Corner mascot, one real pixel at a time. up: 0 = hooded skull on the ground, 1 = whole. down: 1 = crumbled again.
+const PAL="a5999b,594f57,3e363b,342f35,303034,342e35,332e34,302e33,70272f,26272a,212325,3e141a,19191a,111617,060a07,030603,030502,010703,010602,010601,010501,000400".split(','),ART=".124stsu4.42usb7uun.37prbkg7jcbs.34pqbbgmgfggdfgnkdbqq.31sbbfdmjgf5ggmdfbbup.27qobfddgmdggffg3dmjdfgbbu.25qbbgf3gogf3g4dpjfgfggbs.23ubbdfg3hnd4ggffdnmg4fdbv.21ubcgffggfjmd4gdggfjmg5ddbu.19sbbgfdffgdjnmsusupusn3fg5dbbs.18qbgfgddfddnni9logffggdfgbp.17sbgdgd3fdkpiills3lli3pfgffgddfbt.15hccfddfd3ooiiopj5msliiqdfgd3fccd.14sbgdfdfggnoilsj3b4jjrliipgfddfdfbu.14bcgdgfddguilsjhb8jrlipfddggdgcb.13sbgfdggddpiiokcb3a4b3jpiipffggdggbu.12sbgffdggoiiojbba9bbjpiiqgffgffbs.11engffgffdoiirjba11bbolilndfgfggdu.10enkfggfdniiopm3ba7bm4piinfg3fkdv.10eokgf3gsios6ba5bpsps3lilggfggkkq.10hokkddfniipsstsp3a5rsspusspiirgffk3s.10eokkggkoilsu5spba3bu7sliokggk3u.10eok5uipsuuqspspba3buspsupuuslink4nu.10eomk3uiisptussaspa5ssaouutsrlipk4nu.10donk3vilujtuus3paabaas4uusjjpiqk3mmv.11unnktiipshjssppsa3sa3s5jhosiiuknnu.12un3silushebbaccaas3aab3abbhsuqiunmns.12on3viqluheba6baba6bbhsluiunnmq.13unmviiulnhpsa13osbhupiivnmt.15unnqiulumeesc11robkplqiisntn.15snnulivlpjjhkkomkomkonkhejplqiipons.17unnuiivloupaacaacaacaahsplpiipnnp.18mrnooionlspjdohhohhomdnrlloilonop.19snnuiilmppspsusu3s4rlmiiunnu.19sosonpnioolpmmsm3smmsplliipnosou.17qqbkuspnmippmpnsn3unpslpllnnrukbuu.16qbkdkrrpnsbbplpum3upllpcsoroskgkbv.15sbgkdghkkupspsqlosrupoosupssokjgdkfbu.13bsbdhpgdgkksnuobolnnolmkkubskhggfnjdbs.13sbggdkjggddposspmoplpsmouumvd4gkgfgbu.12sbgkhkndffgnhskkumnupmpnkvbufkjdhkhhgbu.12ubggkkudfggnjudgmuoaaumggvjudiihskkgdbu.11rbbgdkrsfg3nouddgkoaapgfdvnudoojpskgfbbu.10sbfgfkuufggdneudgfkracpd3vbudghgsskdfdbu.10sbgfgkukggdfnnsd4sasgdffumugfdgkukjdgbt.10rbgfkkvkg3dncudg3sasddfdubufggdkvkkffbt.10pbfgkkukkggfnmsffgfubuf3dujuggdkkskkgfbp.9sbddokkukkhffnpukfddsesd3gumugfgkkvkkoffbq.8pbfdgkkvk3ffparmfddsksd3grauffk3vkkjfdbs.8sbfdnkkvkggfdrarggddsasfdfdpasdg3kvkknadbp.7mcbgcnkkukkgddscrf3dsesggddrcsffgkkukknbdbcs.6sbfjapkkukkgddjnrsu4au6okdfgkkukknacdbs.6sbdoarkkukjgffdpjb4udub5sgd3hkskknamdbp.6ubfoarkkvkgddgrpcd4tcud5ksd3gkumknaofbs.5pbddahskmskfdgsbdf3dduaud6bugfgkspkojaodbs.4sbgodhpkmukdfppgddggfdueudfggffgkufdksrkokcpfbs.4psprs3osukdpcdgd3gdduaudf3dfggbudksuprussopp.4shrhsaunoukjshg6ddudug9ujkssmsasatdud.3sgposjumsukkukkgffddfdukufggffggjkukkqsrneunugpd.3skppsbsulukkvk4g3kkuaukkg3k4vkksuonbupujod.3sjslsksrsvkkumk8uhvk8mvkkqrsnjslujoc.3snulsbskosu3n9ubuon8vuussknbulunpd.3s8tukhmoop3qpqpsbuso8kgkus9.5se3hnsnskjmdkdkdkdkdsesdhggfd3gkjksnrohe3s.6pb4cbrsnmmhkgkdkfkducsjjgjggjdhmknssgjb4p.7ub3onsusuomnknmnknkuhupnmnmmn3pus3oob3p.9s3p.3skuusu4sususususu6sks.3s4.17sjn8on5on8js.24sckm5n3uutssn3m5kcs.24pbk7nnusrpunnk7bs.23prjk6n3u.3un3k5jhss.22skhkn4mkkns.3unmkn5jhks.22rn11s.3un10kp.21pphkkn8s.3un8jjbop.21scn10u.3sn9mcpj.22s12.3puus8pa.23sbersh4sr.5pseheeprkbpa.22spsppspb3p.7sebborsrppsa.20rja4bpsrpr.7s4pha.aacs.20sa5bcshhp.7ujhpoba5sa.18ri4mmnssoors.5psoorsnmmni3p.18si8l4s.5sl4i8r.18sl12s.5sl12r.18u3ssussus4r.5puusuusus5r.9".replace(/([.a-v])(\d+)/g,(_,c,n)=>c.repeat(+n));
+const box=$('pal'),bub=box.querySelector('p'),pc=box.querySelector('canvas').getContext('2d'),NECK=37,FALL=49;
+const h=(n,k)=>{const v=Math.sin(n*91.7+k*47.3)*43758.5;return v-Math.floor(v)};
+const bits=[...ART].map((c,i)=>({c,x:i%51,y:i/51|0,a:h(i,1),b:h(i,2),d:h(i,3)})).filter(p=>p.c!=='.').map(p=>({...p,c:'#'+PAL[p.c.charCodeAt(0)-97]}));
+const heads=bits.filter(p=>p.y<NECK),bones=bits.filter(p=>p.y>=NECK).sort((p,q)=>(q.y>67)-(p.y>67));
+let up=0,down=0,red=false,wantUp=0,wantDown=0,step=0,last='',kid=0;
+const dot=(c,x,y,w=1)=>{pc.fillStyle=c;pc.fillRect(Math.round(x),Math.round(y),w,1)};
+const drawPal=()=>{const X=12,Y=18,gnd=85,crumb=down>.001,e=crumb?1-down*down*(3-2*down):up*up*(3-2*up),drop=(1-e)*FALL,whole=e>.995,f=whole?step%4:0,bob=f%2;
+  pc.clearRect(0,0,75,104);
+  for(const p of bones){let x=p.x,y=p.y;
+    if(whole){if(y>67){const lift=(f===1&&x<25)||(f===3&&x>=25)?2:0;dot(p.c,X+x,Y+y-lift);if(y<70)dot(p.c,X+x,Y+y-1-lift)}else dot(p.c,X+x,Y+y-bob);continue}
+    // each pixel settles once the rising head has cleared its row
+    const t=Math.min(1,Math.max(0,(y-NECK-drop+5-p.a*9)/7)),u=1-t;
+    if(crumb){const pile=gnd-Math.floor(p.d*p.d*5);if(t<=0){if(p.b>.72&&down<1||p.b>.93)dot(p.c,X+25+(p.a-.5)*58,Y+pile);continue}
+      x+=(p.a-.5)*26*u;y+=(pile-y)*u*u;dot(p.c,X+x,Y+y)}
+    else if(t>0){x+=(p.a-.5)*34*u;y-=p.b*16*u;dot(u>.12&&p.d>.35?['#fff','#ffe9a8','#ff8fa3','#f0405a'][p.d*97%4|0]:p.c,X+x,Y+y)}}
+  const hy=Y+drop-bob;for(const p of heads)dot(p.c,X+p.x,hy+p.y);
+  if(red){for(const ex of[20,30]){dot('#f0405a',X+ex-1,hy+24,2);dot('#ff5a72',X+ex-1,hy+25,2);dot('#a3183a',X+ex-2,hy+25);dot('#a3183a',X+ex+1,hy+25)}}
+  if(!crumb&&!whole)for(let i=0;i<9;i++){const k=Math.floor(up*26)+i*13,sx=8+h(k,5)*60,sy=Y+NECK+drop*.6+h(k,6)*(60-drop*.6),big=h(k,7)>.5,c=['#fff','#ffe9a8','#ff8fa3'][i%3];dot(c,sx,sy);if(big){dot(c,sx-1,sy);dot(c,sx+1,sy);dot(c,sx,sy-1);dot(c,sx,sy+1)}}
+  box.classList.toggle('down',e<.5)};
+const talk=t=>{if(t===last)return;last=t;clearTimeout(kid);bub.classList.remove('on');if(!t)return;kid=setTimeout(()=>{bub.textContent=t;bub.classList.add('on');kid=setTimeout(()=>bub.classList.remove('on'),2600+t.length*45)},220)};
+const spots=[...document.querySelectorAll('[data-say]')];
+let mid=0;const live=()=>{mid=0;const du=wantUp-up,dd=wantDown-down,s=calm()?1:.13;
+  up=Math.abs(du)<.004?wantUp:up+du*s;down=Math.abs(dd)<.004?wantDown:down+dd*s;drawPal();if(up!==wantUp||down!==wantDown)mid=requestAnimationFrame(live)};
+const watch=()=>{const vh=innerHeight,b=$('dark').getBoundingClientRect(),q=(vh*.4-b.top)/(b.height-vh*.6);
+  wantUp=Math.min(1,Math.max(0,(scrollY-vh*.04)/(vh*.5)));wantDown=Math.min(1,Math.max(0,(q-.62)/.2));if(calm()){wantUp=Math.round(wantUp);wantDown=Math.round(wantDown)}
+  red=q>.05;step=Math.floor(scrollY/55);
+  let t=scrollY<vh*.04?'':scrollY<vh*.75?'Oh good. A body.':last;
+  if(q>.86)t='Well. Back to this.';else if(scrollY>=vh*.75){for(const s of spots){const r=s.getBoundingClientRect();if(r.top<vh*.55&&r.bottom>vh*.45)t=s.dataset.say}}
+  talk(t);if(!mid)mid=requestAnimationFrame(live)};
+addEventListener('scroll',watch,{passive:true});addEventListener('resize',watch);watch();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({lineup:lu.value,zip:zip.value,size:form.elements.size.value}));
+hot?.ready?hot.ready(start):start(hot?.data);draw();
+
+const c=$('rain'),x=c.getContext('2d'),hero=c.parentElement,right=hero.querySelector('.right'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0,H=0,drops=[],id=0,seen=true;
+const size=()=>{const r=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=hero.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  drops=Array.from({length:Math.round(W*H/7500)},(_,i)=>({x:Math.random()*(W+80),y:Math.random()*H,z:i%3,l:9+(i%3)*9+Math.random()*7,v:5+(i%3)*4+Math.random()*2}));paint()};
+const paint=()=>{x.clearRect(0,0,W,H);const tx=right.offsetLeft,ty=right.offsetTop;x.lineWidth=1.3;
+  for(const tan of[0,1]){x.strokeStyle='rgba(216,198,162,.32)';x.beginPath();
+    for(const d of drops){const y=still.matches?d.y:((d.y-scrollY*d.z*.4)%(H+40)+H+40)%(H+40)-20;if((d.x>=tx&&y>=ty?1:0)===tan){x.moveTo(d.x,y);x.lineTo(d.x-d.l*.18,y+d.l)}}x.stroke()}};
+const tick=()=>{id=0;for(const d of drops){d.y+=d.v;d.x-=d.v*.18;if(d.y>H){d.y=-d.l;d.x=Math.random()*(W+80)}}paint();go()};
+const go=()=>{if(!id&&seen&&!still.matches)id=requestAnimationFrame(tick)};
+const ro=new ResizeObserver(size);ro.observe(hero);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go();else{cancelAnimationFrame(id);id=0}});io.observe(hero);
+
+// Parallax. p runs from 1 (scene entering at the bottom) to -1 (gone off the top); each layer moves p times its own distance.
+const layers=[...document.querySelectorAll('[data-y],[data-x]')].map(el=>({el,scene:el.closest('[data-scene]'),y:+el.dataset.y||0,x:+el.dataset.x||0,r:+el.dataset.r||0,now:null}));
+let pid=0;
+const move=()=>{pid=0;let busy=false;const vh=innerHeight,k=innerWidth<760?.55:1,seenP=new Map();
+  for(const l of layers){
+    if(!seenP.has(l.scene)){const b=l.scene.getBoundingClientRect();
+      seenP.set(l.scene,l.scene.dataset.scene==='top'?Math.max(-1,b.top/b.height):Math.max(-1,Math.min(1,(b.top+b.height/2-vh/2)/((vh+b.height)/2))))}
+    const p=seenP.get(l.scene);
+    if(l.now===null)l.now=p;const gap=p-l.now;if(Math.abs(gap)>.0008){l.now+=gap*.16;busy=true}else l.now=p;
+    // sideways text only slides in; once its scene is centred it stays put
+    l.el.style.translate=`${(Math.max(0,l.now)*l.x*k).toFixed(1)}px ${(l.now*l.y*k).toFixed(1)}px`;
+    if(l.r)l.el.style.rotate=`${(l.now*l.r).toFixed(2)}deg`}
+  if(busy)kick()};
+const kick=()=>{if(!pid&&!still.matches)pid=requestAnimationFrame(move)};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
+// Ending, driven by scroll: black, eyes open, figures light up, fade to black, eyes close, last words.
+const fin=$('dark'),end=fin.querySelector('.end'),cl=v=>Math.min(1,Math.max(0,v));
+const dusk=()=>{const b=fin.getBoundingClientRect(),vh=innerHeight;if(b.top>vh)return;
+  const q=cl((vh*.4-b.top)/(b.height-vh*.6)),set=(k,v)=>fin.style.setProperty(k,v.toFixed(3)),dq=cl((q-.84)/.1);
+  set('--eq',cl((q-.03)/.1));set('--fq',cl((q-.12)/.26)**1.4*(1-cl((q-.52)/.2)));set('--open',Math.max(.001,1-cl((q-.76)/.05)));set('--dq',dq);
+  end.classList.toggle('on',dq>.3)};
+let did=0;const dim=()=>{if(!did)did=requestAnimationFrame(()=>{did=0;dusk()})};
+addEventListener('scroll',dim,{passive:true});addEventListener('resize',dim);dusk();
+// the eyes follow the pointer a little
+fin.addEventListener('pointermove',e=>{const dx=(e.clientX/innerWidth-.5)*9,dy=(e.clientY/innerHeight-.45)*8;for(const p of fin.querySelectorAll('.pup'))p.style.translate=`${dx.toFixed(1)}px ${dy.toFixed(1)}px`});
+still.addEventListener('change',()=>{if(still.matches){cancelAnimationFrame(id);cancelAnimationFrame(pid);id=pid=0;for(const l of layers)l.el.style.translate=l.el.style.rotate=''}else{go();kick()}});
+}
+</script>
+</body>
+</html>
